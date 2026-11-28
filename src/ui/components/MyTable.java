@@ -81,6 +81,20 @@ public class MyTable extends JTable {
         return true;
     }
 
+    public double getAverage() {
+        int rowCount = getRowCount();
+        if (rowCount == 0) {
+            return 0;
+        }
+
+        int total = 0;
+        for (int i = 0; i < rowCount; i++) {
+            total += Integer.parseInt(getValueAt(i, 1).toString());
+        }
+
+        return (double) total / rowCount;
+    }
+
     public JScrollPane inScrollPane() {
         JScrollPane scrollPane = new JScrollPane(this);
         Color border = theme.buttonBorderColor();

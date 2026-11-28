@@ -7,6 +7,7 @@ import java.awt.FlowLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 
@@ -60,10 +61,19 @@ public class GradesWindow extends JFrame {
         MyButton deleteButton = new MyButton("Borrar", baseTheme, 10);
         deleteButton.setPreferredSize(new Dimension(100, 32));
 
+        MyButton averageButton = new MyButton("Promedio", baseTheme, 10);
+        averageButton.setPreferredSize(new Dimension(100, 32));
+
+        JLabel averageLabel = new JLabel("Promedio (7B): --");
+        averageLabel.setForeground(baseTheme.textOverColor());
+        averageLabel.setFont(baseTheme.font(0, 14));
+
         formPanel.add(subjectField);
         formPanel.add(gradeField);
         formPanel.add(addButton);
         formPanel.add(deleteButton);
+        formPanel.add(averageButton);
+        formPanel.add(averageLabel);
 
         // evento del boton agregar
         addButton.addActionListener((event) -> {
@@ -108,6 +118,18 @@ public class GradesWindow extends JFrame {
                 JOptionPane.showMessageDialog(this,
                         "Seleccione una nota para borrar.");
             }
+        });
+
+        // evento del boton promedio
+        averageButton.addActionListener((event) -> {
+            if (table.getRowCount() == 0) {
+                JOptionPane.showMessageDialog(this, "No hay notas.");
+                averageLabel.setText("Promedio (7B): --");
+                return;
+            }
+
+            double average = table.getAverage();
+            averageLabel.setText("Promedio (7B): " + String.format("%.2f", average));
         });
 
         panel.add(formPanel, BorderLayout.SOUTH);
