@@ -4,6 +4,7 @@ package windows;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
@@ -47,7 +48,19 @@ public class GradesWindow extends JFrame {
         // formulario para agregar notas
         MyPanel formPanel = new MyPanel(
                 baseTheme, 10,
-                new FlowLayout(FlowLayout.CENTER, 10, 10));
+                new GridLayout(2, 1, 0, 5));
+
+        // panel para los campos y el boton agregar
+        MyPanel inputPanel = new MyPanel(
+                baseTheme, 10,
+                new FlowLayout(FlowLayout.CENTER, 10, 5));
+        inputPanel.setBorderColor(null);
+
+        // panel para las acciones de la tabla
+        MyPanel actionPanel = new MyPanel(
+                baseTheme, 10,
+                new FlowLayout(FlowLayout.CENTER, 10, 5));
+        actionPanel.setBorderColor(null);
 
         MyTextField subjectField = new MyTextField("Materia", baseTheme);
         subjectField.setPreferredSize(new Dimension(150, 32));
@@ -68,12 +81,16 @@ public class GradesWindow extends JFrame {
         averageLabel.setForeground(baseTheme.textOverColor());
         averageLabel.setFont(baseTheme.font(0, 14));
 
-        formPanel.add(subjectField);
-        formPanel.add(gradeField);
-        formPanel.add(addButton);
-        formPanel.add(deleteButton);
-        formPanel.add(averageButton);
-        formPanel.add(averageLabel);
+        inputPanel.add(subjectField);
+        inputPanel.add(gradeField);
+        inputPanel.add(addButton);
+
+        actionPanel.add(deleteButton);
+        actionPanel.add(averageButton);
+        actionPanel.add(averageLabel);
+
+        formPanel.add(inputPanel);
+        formPanel.add(actionPanel);
 
         // evento del boton agregar
         addButton.addActionListener((event) -> {
@@ -134,6 +151,7 @@ public class GradesWindow extends JFrame {
 
         panel.add(formPanel, BorderLayout.SOUTH);
 
+        setLocationRelativeTo(null);
         setVisible(true);
     }
 }
