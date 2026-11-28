@@ -57,9 +57,13 @@ public class GradesWindow extends JFrame {
         MyButton addButton = new MyButton("Agregar", baseTheme, 10);
         addButton.setPreferredSize(new Dimension(100, 32));
 
+        MyButton deleteButton = new MyButton("Borrar", baseTheme, 10);
+        deleteButton.setPreferredSize(new Dimension(100, 32));
+
         formPanel.add(subjectField);
         formPanel.add(gradeField);
         formPanel.add(addButton);
+        formPanel.add(deleteButton);
 
         // evento del boton agregar
         addButton.addActionListener((event) -> {
@@ -96,6 +100,14 @@ public class GradesWindow extends JFrame {
             subjectField.setText("");
             gradeField.setText("");
             subjectField.requestFocus();
+        });
+
+        // evento del boton borrar
+        deleteButton.addActionListener((event) -> {
+            if (!table.removeSelectedRow()) {
+                JOptionPane.showMessageDialog(this,
+                        "Seleccione una nota para borrar.");
+            }
         });
 
         panel.add(formPanel, BorderLayout.SOUTH);
