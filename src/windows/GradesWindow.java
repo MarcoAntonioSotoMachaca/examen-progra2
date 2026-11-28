@@ -1,15 +1,20 @@
+// Ref: P2-7B-ORION
 package windows;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 
+import ui.components.MyButton;
 import ui.components.MyPanel;
-import ui.themes.BaseTheme;
 import ui.components.MyTable;
+import ui.components.MyTextField;
+import ui.themes.BaseTheme;
 
 public class GradesWindow extends JFrame {
     public GradesWindow() {
@@ -37,6 +42,63 @@ public class GradesWindow extends JFrame {
         MyTable table = new MyTable(columns, data, baseTheme);
         JScrollPane scrollPane = table.inScrollPane();
         panel.add(scrollPane, BorderLayout.CENTER);
+
+        // formulario para agregar notas
+        MyPanel formPanel = new MyPanel(
+                baseTheme, 10,
+                new FlowLayout(FlowLayout.CENTER, 10, 10));
+
+        MyTextField subjectField = new MyTextField("Materia", baseTheme);
+        subjectField.setPreferredSize(new Dimension(150, 32));
+
+        MyTextField gradeField = new MyTextField("Nota", baseTheme);
+        gradeField.setPreferredSize(new Dimension(100, 32));
+
+        MyButton addButton = new MyButton("Agregar", baseTheme, 10);
+        addButton.setPreferredSize(new Dimension(100, 32));
+
+        formPanel.add(subjectField);
+        formPanel.add(gradeField);
+        formPanel.add(addButton);
+
+        // evento del boton agregar
+        addButton.addActionListener((event) -> {
+            String subject = subjectField.getText().trim();
+            String gradeText = gradeField.getText().trim();
+
+            if (subject.isEmpty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Ingrese el nombre de la materia.");
+                subjectField.requestFocus();
+                return;
+            }
+
+            int grade;
+
+            try {
+                grade = Integer.parseInt(gradeText);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this,
+                        "La nota debe ser un numero entero.");
+                gradeField.requestFocus();
+                return;
+            }
+
+            if (grade < 0 || grade > 100) {
+                JOptionPane.showMessageDialog(this,
+                        "La nota debe estar entre 0 y 100.");
+                gradeField.requestFocus();
+                return;
+            }
+
+            table.addRow(new Object[] { subject, grade });
+
+            subjectField.setText("");
+            gradeField.setText("");
+            subjectField.requestFocus();
+        });
+
+        panel.add(formPanel, BorderLayout.SOUTH);
 
         setVisible(true);
     }
