@@ -77,7 +77,7 @@ public class GradesWindow extends JFrame {
         MyButton averageButton = new MyButton("Promedio", baseTheme, 10);
         averageButton.setPreferredSize(new Dimension(100, 32));
 
-        JLabel averageLabel = new JLabel("Promedio (7B): --");
+        JLabel averageLabel = new JLabel("Promedio (7B): " + String.format("%.2f", table.getAverage()));
         averageLabel.setForeground(baseTheme.textOverColor());
         averageLabel.setFont(baseTheme.font(0, 14));
 
@@ -124,6 +124,10 @@ public class GradesWindow extends JFrame {
 
             table.addRow(new Object[] { subject, grade });
 
+            // actualizar el promedio despues de agregar una nota
+            double average = table.getAverage();
+            averageLabel.setText("Promedio (7B): " + String.format("%.2f", average));
+
             subjectField.setText("");
             gradeField.setText("");
             subjectField.requestFocus();
@@ -134,6 +138,11 @@ public class GradesWindow extends JFrame {
             if (!table.removeSelectedRow()) {
                 JOptionPane.showMessageDialog(this,
                         "Seleccione una nota para borrar.");
+            } else if (table.getRowCount() == 0) {
+                averageLabel.setText("Promedio (7B): --");
+            } else {
+                double average = table.getAverage();
+                averageLabel.setText("Promedio (7B): " + String.format("%.2f", average));
             }
         });
 
